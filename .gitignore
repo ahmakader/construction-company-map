@@ -1,0 +1,8 @@
+my-data/
+my-*/
+outbox/
+__pycache__/
+dashboard/results.json
+dashboard/graph.json
+dashboard/graph.cypher
+.DS_Store
