@@ -19,20 +19,56 @@ python run.py --open
 You should see `14 agents ran` and the dashboard opens in your browser.
 
 ## 5. Open the data page
-Double-click `start-windows.bat` or `start-mac.command` (or run `python app.py`). Your browser opens a page. Keep the black window open while you use it. It runs only on your computer, and creates the `my-data` folder for you. The page is in Arabic.
+Double-click `start-windows.bat` or `start-mac.command` (or run `python app.py`). Your browser opens a page. Keep the black window open while you use it. It runs only on your computer and creates the `my-data` folder. The page is in Arabic.
 
-![data page](img/data-page.jpg)
+1. **اسم الشركة**: type your company name.
+2. The tabs are your sheets: المواقع (sites), العمال (workers), الحضور (attendance), العربيات (trucks), البنزين (fuel), العملاء الجداد (leads), يومية الموقع (site log), المقايسة (BOQ), المستخلصات اللي فاتت (past certificates), الاقساط (installments), المخزن (stock).
+
+![empty data page](img/step-1-open.jpg)
 
 ## 6. Add your data
-1. **اسم الشركة**: your company name.
-2. Pick a tab: المواقع (sites), العمال (workers), العربيات (trucks) first, then the rest. Attendance, progress and fuel must use the same names.
-3. **+ صف جديد** adds a row. Or copy cells in Excel, paste them in **الصق من Excel**, and press **ضيف الصفوف دي**.
-4. Press **حفظ** (save). Rows the agents cannot read are listed with the reason.
+Start with sites and workers. Attendance must use the same names.
 
-For a site location, copy the two numbers from Google Maps into the latitude box; they split on save. Start with only the sheets you have.
+### 6.1 Add a site and its location (GPS)
+1. Get the location from Google Maps:
+   - **Computer:** right-click the site on the map, then click the two numbers at the top of the menu to copy them.
+   - **Phone:** press and hold on the site until a pin drops, then copy the two numbers (in the search box or the pin details).
+2. Press **+ صف جديد** (new row). Paste into **خط العرض (lat)**. Both numbers or a full Google Maps link work. Leave **lon** empty.
+3. Press **حفظ** (save).
+
+![paste the location](img/step-2-location.jpg)
+
+The page splits it into the two boxes:
+
+![location split](img/step-3-saved.jpg)
+
+A short `maps.app.goo.gl` link holds no numbers: open it first and copy the numbers.
+
+### 6.2 Paste many rows from Excel
+Copy the cells in Excel, in the column order written above the box. Paste into **الصق من Excel**, then press **ضيف الصفوف دي** (add these rows).
+
+![paste from Excel](img/step-4-paste.jpg)
+
+Check the rows and press **حفظ**. Rows the agents cannot read are listed with the reason.
+
+![saved workers](img/step-5-workers.jpg)
+
+### 6.3 Daily attendance with GPS
+1. The worker stands on the site and sends his **current location** on WhatsApp.
+2. Open it in Google Maps and copy the two numbers or the link.
+3. In **الحضور** add a row: date, worker, site, paste the location, hours. Press **حفظ**.
+
+![attendance with location](img/step-6-attendance.jpg)
+
+The GPS agent flags anyone farther than 200 m from the site (change `gps_radius_m` in `my-data/company.json`). With no location the hours still count for pay and are flagged for you to check. A sent location helps you check, but it is not proof.
 
 ## 7. Run
-Press **شغل الايجنتس** (run), then **افتح الداشبورد** (open dashboard). Do this every morning.
+1. Press **شغل الايجنتس** (run the agents).
+2. Press **افتح الداشبورد** (open the dashboard). Do this every morning.
+
+![run](img/step-7-run.jpg)
+
+![your dashboard](img/step-8-dashboard.jpg)
 
 ## 8. Other ways
 - **Tell an AI:** in Claude Code or Codex, write what happened in plain words. It shows the rows and saves after your yes.
@@ -44,6 +80,9 @@ python run.py --check --data my-data
 python run.py --data my-data --today --open
 ```
 Each save keeps the previous file in `my-data/backup/`. Close the sheet in Excel before saving from the page.
+
+### Other ways to add data
+Tell Claude Code or Codex what happened in plain words (it saves after your yes), edit the `.csv` files in Excel and save as **CSV UTF-8** ([DATA.md](DATA.md)), or use the terminal: `python run.py --add workers worker=Ali day_rate_egp=400 --data my-data`. Each save keeps the old file in `my-data/backup/`.
 
 ## 9. Use the results
 | File | What it is |

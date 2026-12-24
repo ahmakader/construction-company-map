@@ -37,9 +37,10 @@ def write(folder,sheet,rows,head=None):
 
 def split_location(values):
     """Accepts '30.013, 31.4913' copied from Google Maps in the lat field."""
-    if ',' in values.get('lat','') and not values.get('lon'):
-        a,b=values['lat'].split(',',1)
-        values['lat'],values['lon']=a.strip(),b.strip()
+    lat=values.get('lat','')
+    found=loader.location(lat)   # None for a single number
+    if found: values['lat'],values['lon']=found
+    elif 'goo.gl' in lat: raise Refused('اللينك المختصر مفيهوش ارقام: افتحه وانسخ الرقمين | short link: open it and copy the two numbers')
     return values
 
 def check(folder,sheet,row):
@@ -76,7 +77,7 @@ def add(folder,sheet,args):
 def change(folder,sheet,args):
     """--set SHEET column=value ... -- column=newvalue ... ; exactly one row must match."""
     if '--' not in args: raise Refused('use: --set SHEET column=value -- column=newvalue')
-    i=args.index('--');find=pairs(args[:i],sheet);new=pairs(args[i+1:],sheet)
+    i=args.index('--');find=pairs(args[:i],sheet);new=split_location(pairs(args[i+1:],sheet))
     if not find or not new: raise Refused('say which row and what changes')
     head,rows=read(folder,sheet)
     hit=[n for n,r in enumerate(rows) if all(r.get(k,'')==v for k,v in find.items())]

@@ -1,5 +1,5 @@
 """Reads and cleans the CSV files. Bad rows are skipped and reported, never crash the run."""
-import csv,datetime as dt,re
+import re,csv,datetime as dt
 
 # file: (columns, date columns, number columns)
 SPEC={
@@ -28,6 +28,16 @@ def date(v):
 def number(v):
     v=re.sub(r'[,٬\s]','',v.translate(DIGITS)); float(v); return v
 
+PAIR=r'(-?\d{1,3}\.\d+)\s*(?:,|،|%2C)\s*\+?(-?\d{1,3}\.\d+)'
+PLACES=[r'!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)',r'[?&](?:q|query|ll|destination)=(?:loc:)?'+PAIR,r'/(?:search|place|dir)/'+PAIR,r'@'+PAIR,r'^\D{0,3}?'+PAIR+r'\D{0,3}$']
+
+def location(text):
+    """(lat, lon) from two numbers or a full Google Maps link, else None. Short links hold no numbers."""
+    text=text.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩٫','0123456789.')).strip()
+    for p in PLACES:
+        m=re.search(p,text)
+        if m and abs(float(m[1]))<=90 and abs(float(m[2]))<=180: return m[1],m[2]
+
 def load(folder):
     T={};problems=[]
     for name,(cols,dates,nums) in SPEC.items():
@@ -42,6 +52,8 @@ def load(folder):
         for n,raw in enumerate(reader,2):
             r={(k or '').strip():(v or '').strip() for k,v in raw.items() if k}
             if not any(r.values()): continue
+            found=location(r.get('lat','')) if 'lat' in r else None
+            if found: r['lat'],r['lon']=found
             try:
                 for c in cols.split(','):
                     col=c

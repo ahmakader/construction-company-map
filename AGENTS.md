@@ -15,7 +15,7 @@ You are helping a contracting or real estate company owner, often not a develope
 Examples: "محمود وعلي حضروا 8 ساعات في المعادي", "الاستاذة منى دفعت قسط A-101", a photo of an attendance sheet, a pasted WhatsApp message.
 
 1. Turn it into rows using the columns in `docs/DATA.md`. Use the exact names already in `my-data/sites.csv`, `workers.csv` and `trucks.csv`. Write today's real date for "today".
-2. If something needed is missing or unclear (day rate, which site, which unit), ask. Never fill it in yourself. GPS may stay empty; it is then flagged.
+2. If something needed is missing or unclear (day rate, which site, which unit), ask. Never fill it in yourself. GPS may stay empty; it is then flagged. A Google Maps link or "lat, lon" can go straight into `lat="..."`; short goo.gl links cannot be read, so ask for the numbers.
 3. Show the rows in a short table and wait for a yes.
 4. Save each row:
    - new: `python run.py --add attendance date=2026-12-24 worker=محمود site=المعادي hours=8 --data my-data`

@@ -4,7 +4,7 @@ Dates: `2026-12-24` or `24/12/2026` (day first). Yes/no: `yes` `no` `نعم` `ل
 
 | File | Columns | بالعربي | Notes |
 |---|---|---|---|
-| `sites.csv` | site, lat, lon, stage, stages_total, stage_name | المواقع ومكانها ومرحلتها | lat/lon: copy from Google Maps |
+| `sites.csv` | site, lat, lon, stage, stages_total, stage_name | المواقع ومكانها ومرحلتها | lat/lon: two numbers from Google Maps (the data page and --add also take a full Maps link in lat) |
 | `workers.csv` | worker, day_rate_egp | العمال ويومية كل واحد | |
 | `attendance.csv` | date, worker, site, lat, lon, hours | الحضور ومكان التسجيل | names must match sites and workers |
 | `trucks.csv` | truck, lights, tires, brakes, license_expiry | العربيات | `ok` / `سليم`, anything else is an alert |

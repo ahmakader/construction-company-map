@@ -24,6 +24,8 @@
 
 ![صفحة البيانات](docs/img/data-page.jpg)
 
+**الـ GPS:** الصق لينك Google Maps او الرقمين في خانة المكان. [الشرح بالصور](docs/GUIDE.ar.md).
+
 لو بتستخدم Claude Code او Codex قوله اللي حصل بكلامك ("علي ومحمود اشتغلوا 8 ساعات في المعادي")، وهيسجله بعد ما توافق. التفاصيل في [SETUP_WITH_AI.md](SETUP_WITH_AI.md).
 
 او من الـ Terminal:

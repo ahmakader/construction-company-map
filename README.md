@@ -28,6 +28,8 @@ Double-click the start file (or run `python app.py`). A page opens in your brows
 
 ![data page](docs/img/data-page.jpg)
 
+**GPS:** paste a Google Maps link or the two numbers into the location box. [Step by step with screenshots](docs/GUIDE.en.md#61-add-a-site-and-its-location-gps).
+
 Using Claude Code or Codex? Just tell it what happened ("Ali and Mahmoud worked 8 hours in Maadi today"); it records the rows after your yes. See [SETUP_WITH_AI.md](SETUP_WITH_AI.md).
 
 Terminal instead:
