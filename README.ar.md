@@ -34,8 +34,10 @@ python run.py --data my-data --today --open
 ![departments](docs/img/departments-ar.jpg)
 
 ## الداشبورد
+خريطة الايجنتس وكروت الاقسام والقرارات المستنياك وسجل الايجنتس والمسودات. دوس على اي ايجنت، وبدل بين عربي وانجليزي.
 
-![dashboard](docs/img/dashboard.jpg)
+
+![dashboard](docs/img/dashboard-ar.jpg)
 
 ## خد بالك
 

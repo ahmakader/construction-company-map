@@ -52,6 +52,8 @@ Full steps: **[docs/GUIDE.en.md](docs/GUIDE.en.md)** · Columns: **[docs/DATA.md
 | | `morning-brief` | all alerts on one page |
 
 ## Dashboard
+Agent map, department cards, waiting decisions, agent log and drafts. Click any agent. Switch between Arabic and English.
+
 ![dashboard](docs/img/dashboard.jpg)
 
 ## Good to know

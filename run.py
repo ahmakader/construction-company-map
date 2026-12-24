@@ -193,12 +193,13 @@ def main():
         if want:
             for x in r['items']+['! '+y for y in r['alerts']]: print('  '+x)
     data=dict(company=CO['name'],date=f'{TODAY:%d/%m/%Y}',modules=MODULES,agents=[dict(id=n,module=a['module'],title=a['title'],icon=a['icon'],doc=a['doc'],**DONE[n]) for n,a in AGENTS.items()])
+    data['files']={n:len(r) for n,r in TABLES.items()}
     data['graph']=g=graph.build(CO,MODULES,AGENTS,DONE,rows,TODAY)
     dash=ROOT/'dashboard' if DEMO else base
     (dash/'graph.json').write_text(json.dumps(g,ensure_ascii=False,indent=1),encoding='utf-8')
     (dash/'graph.cypher').write_text(graph.cypher(g),encoding='utf-8')
     icons=json.loads((ROOT/'dashboard/icons.json').read_text(encoding='utf-8'))
-    html=(ROOT/'dashboard/template.html').read_text(encoding='utf-8').replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('<','\\u003c')).replace('__ICONS__',json.dumps(icons))
+    html=(ROOT/'dashboard/template.html').read_text(encoding='utf-8').replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('<','\\u003c')).replace('__ICONS__',json.dumps(icons)).replace('__PICS__',(ROOT/'dashboard/pics.json').read_text(encoding='utf-8'))
     page=dash/('index.html' if DEMO else 'dashboard.html');page.write_text(html,encoding='utf-8')
     (dash/'results.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
     print(f"\n{len(AGENTS)} agents ran. Dashboard: {page}\nDrafts: {out}")
