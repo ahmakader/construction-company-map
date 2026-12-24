@@ -24,6 +24,13 @@ python run.py --open        # Mac/Linux: python3   Windows: py
 ![ways to start](docs/img/start-en.jpg)
 
 ## Use it for your company
+Double-click the start file (or run `python app.py`). A page opens in your browser: type your data or paste it from Excel, press **حفظ**, then **شغل الايجنتس**. It runs only on your computer.
+
+![data page](docs/img/data-page.jpg)
+
+Using Claude Code or Codex? Just tell it what happened ("Ali and Mahmoud worked 8 hours in Maadi today"); it records the rows after your yes. See [SETUP_WITH_AI.md](SETUP_WITH_AI.md).
+
+Terminal instead:
 ```bash
 python run.py --init my-data            # creates empty sheets
 python run.py --check --data my-data    # after filling them

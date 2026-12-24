@@ -5,12 +5,15 @@
   python run.py --init my-data      create empty templates for your company
   python run.py --data my-data      run on your company (results in my-data/out/)
   python run.py --check --data my-data   only check your files
+  python app.py                     page to type or paste your data, then run
+  python run.py --add workers worker=محمود day_rate_egp=450 --data my-data
+  python run.py --set installments unit=A-101 -- paid=yes --data my-data
   add --open to open the dashboard, --today to use today's date, or an agent name.
 
 Python 3.9+, no packages, no API keys. Nothing is ever sent: drafts are saved as files."""
 import json,math,sys,webbrowser,datetime as dt
 from pathlib import Path
-import graph,loader
+import graph,loader,store
 ROOT=Path(__file__).resolve().parent
 for stream in (sys.stdout,sys.stderr):
     try: stream.reconfigure(encoding='utf-8',errors='replace')
@@ -27,6 +30,14 @@ if INIT:
     n=loader.init(Path(INIT),ROOT/'data')
     sys.exit(print(f'{n} files created in {INIT}/. Fill them (Excel is fine, save as CSV UTF-8), then run:\n  python run.py --data {INIT} --open\nالملفات اتعملت. املاها ببياناتك وبعدين شغل الامر اللي فوق.'))
 DATA=Path(option('--data') or ROOT/'data').resolve()
+for flag,fn,done in (('--add',store.add,'added | اتضاف'),('--set',store.change,'changed | اتعدل')):
+    if flag in ARGS:
+        i=ARGS.index(flag);rest=ARGS[i+1:]
+        if DATA==ROOT/'data': sys.exit(f'{flag} works on your own folder only: add --data my-data')
+        if not rest or not (DATA/'company.json').exists(): sys.exit(f'use: {flag} SHEET column=value ... --data my-data (run --init first)')
+        try: row=fn(DATA,rest[0],rest[1:])
+        except store.Refused as e: sys.exit(f'Not saved | متحفظش:\n{e}')
+        sys.exit(print(f'{rest[0]}.csv {done}: '+', '.join(f'{k}={v}' for k,v in row.items() if v)))
 DEMO=DATA==ROOT/'data'
 if not (DATA/'company.json').exists(): sys.exit(f'No company.json in {DATA}. Start with: python run.py --init my-data')
 try: CO=json.loads((DATA/'company.json').read_text(encoding='utf-8-sig'))
@@ -91,11 +102,14 @@ def _():
     S={s['site']:(float(s['lat']),float(s['lon'])) for s in rows('sites')}
     A=[a for a in rows('attendance') if DAY(a['date'])==TODAY]
     bad=[];ok=[]
+    nogps=[a['worker'] for a in A if not (a['lat'] and a['lon'])]
     for a in A:
+        if a['worker'] in nogps: continue
         m=metres(float(a['lat']),float(a['lon']),*S[a['site']])
         (ok if m<=CO['gps_radius_m'] else bad).append((a,m))
     items=[f"{s}: {sum(1 for a,_ in ok if a['site']==s)} عامل" for s in S]
-    return res(len(ok),'حاضر في الموقع',items,[f"{a['worker']} سجل من بعد {m/1000:.1f} كم عن {a['site']}" for a,m in bad])
+    al=[f"{a['worker']} سجل من بعد {m/1000:.1f} كم عن {a['site']}" for a,m in bad]+[f"{w}: حضور من غير GPS، اتأكد منه" for w in nogps]
+    return res(len(ok),'حاضر في الموقع',items,al)
 @agent('truck-checker','site','فحص العربيات','truck')
 def _():
     """Reads pre-trip checks and license dates."""
@@ -119,7 +133,7 @@ def _():
     """Turns this week's GPS-verified hours into pay (8 hours = 1 day)."""
     S={s['site']:(float(s['lat']),float(s['lon'])) for s in rows('sites')};rate={w['worker']:float(w['day_rate_egp']) for w in rows('workers')};H={}
     for a in rows('attendance'):
-        if 0<=(TODAY-DAY(a['date'])).days<7 and metres(float(a['lat']),float(a['lon']),*S[a['site']])<=CO['gps_radius_m']:
+        if 0<=(TODAY-DAY(a['date'])).days<7 and (not (a['lat'] and a['lon']) or metres(float(a['lat']),float(a['lon']),*S[a['site']])<=CO['gps_radius_m']):
             H[a['worker']]=H.get(a['worker'],0)+float(a['hours'])
     pay={w:h/8*rate[w] for w,h in H.items()}
     return res(round(sum(pay.values())),'اجمالي اليوميات',[f"{w}: {H[w]:.0f} ساعة = {money(pay[w])}" for w in H])

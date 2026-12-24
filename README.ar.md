@@ -20,6 +20,13 @@
 ![start](docs/img/start-ar.jpg)
 
 ## استخدمه على شركتك
+دوس مرتين على ملف التشغيل (او `python app.py`). هتفتح صفحة: اكتب بياناتك او الصقها من Excel، دوس **حفظ** وبعدين **شغل الايجنتس**. كله على جهازك.
+
+![صفحة البيانات](docs/img/data-page.jpg)
+
+لو بتستخدم Claude Code او Codex قوله اللي حصل بكلامك ("علي ومحمود اشتغلوا 8 ساعات في المعادي")، وهيسجله بعد ما توافق. التفاصيل في [SETUP_WITH_AI.md](SETUP_WITH_AI.md).
+
+او من الـ Terminal:
 
 ```bash
 python run.py --init my-data

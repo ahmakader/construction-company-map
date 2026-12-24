@@ -47,7 +47,7 @@ def load(folder):
                     col=c
                     v=r[c]
                     if c in dates.split(',') or c in nums.split(','):
-                        if v or c not in MAY_BE_EMPTY: r[c]=date(v.translate(DIGITS)) if c in dates.split(',') else number(v)
+                        if v or not (c in MAY_BE_EMPTY or (name=='attendance' and c in('lat','lon'))): r[c]=date(v.translate(DIGITS)) if c in dates.split(',') else number(v)
                     elif c in ('replied','quote_sent','paid','lights','tires','brakes','week'):
                         r[c]=WORDS.get(v.lower(),v.lower())
             except ValueError: problems.append(f'{name}.csv row {n}: bad value in "{col}" (skipped) | قيمة غلط');continue
