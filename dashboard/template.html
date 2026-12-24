@@ -90,7 +90,7 @@ function draw(t){const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;
     const R=small?13:17;x.globalAlpha=dim?.35:1;dot(px,py,R+(on?4:0),'#0b1011',on?22:0);x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.arc(px,py,R+(on?4:0),0,7);x.stroke();text(String(D.agents.indexOf(a)+1).padStart(2,'0'),px,py+4,small?9:11,col,'center',800);
     if(!small){const lx=cx+ux*(rx+len+16),ly=cy+uy*(ry+len+16);x.direction=lang==='ar'?'rtl':'ltr';const s=title(a);x.font='600 11px Alexandria,system-ui';const tw=x.measureText(s).width,side=ux>.3?1:ux<-.3?-1:0;let mid=lx+side*tw/2;mid=Math.max(tw/2+6,Math.min(w-tw/2-6,mid));text(s,mid,ly+4,11,on?col:'#d5ddda')}
     x.globalAlpha=1;hits.push([a.id,px,py,R+10])});
-   const mid=(a0+a1)/2*Math.PI/180,left=Math.cos(mid)*flip<0,top=Math.sin(mid)<0,off=small?44:70;text(dept(m),left?off:w-off,top?66:h-16,small?12:17,col,'center',800)});
+   const mid=(a0+a1)/2*Math.PI/180,left=Math.cos(mid)*flip<0,top=Math.sin(mid)<0;x.font=`800 ${small?12:17}px Alexandria,system-ui`;const half=x.measureText(dept(m)).width/2+12;text(dept(m),left?half:w-half,top?66:h-16,small?12:17,col,'center',800)});
   dot(cx,cy,44+Math.sin(t/500)*2,'#f39b2a',34);text(String(D.agents.length),cx,cy+4,26,'#111','center',800);text(TXT[lang].agents,cx,cy+21,10,'#111','center',800)}
  requestAnimationFrame(draw)}
 function net(t,w,h,cx,cy){const yaw=t/9000,s=Math.min(w,h)/700,cs=Math.cos(yaw),sn=Math.sin(yaw),P={};
