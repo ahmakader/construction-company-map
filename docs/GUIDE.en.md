@@ -51,6 +51,23 @@ Or double-click the start file: once `my-data` exists it uses your data and toda
 | `my-data/out/outbox/reply-drafter.md` | replies to review, then send yourself |
 | `my-data/out/graph.cypher` | optional Neo4j import (not tested yet) |
 
+## 10. Read the dashboard
+It opens in Arabic. The top button switches to English and the browser remembers it.
+
+![dashboard](img/dashboard.jpg)
+
+| Part | What you see |
+|---|---|
+| Inputs | each sheet it read and its row count. A zero means that sheet is empty |
+| Department cards | the 14 agents and their numbers. Green dot: done. Red dot: needs you |
+| Agent map | each agent and the records it reads. Red points are warnings |
+| Data network | sites, people, trucks and files and how they connect |
+| Last run | the main numbers |
+| Waits for you | warnings that need your decision |
+| Agent log | one line per agent |
+
+Click any agent, warning or log line to see its details and drafts. **Copy** copies a draft; you send it yourself. **Replay run** plays the animation again. The dashboard does not update by itself: run step 8 again, then refresh the page.
+
 ## Problems
 | You see | Do |
 |---|---|

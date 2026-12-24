@@ -56,6 +56,8 @@ Agent map, department cards, waiting decisions, agent log and drafts. Click any 
 
 ![dashboard](docs/img/dashboard.jpg)
 
+How to read it: [step 10 of the guide](docs/GUIDE.en.md#10-read-the-dashboard).
+
 ## Good to know
 - Nothing is sent or paid. Drafts are saved as files for you to review.
 - Your data goes in `my-data/`, which git ignores. Never upload it to a public repo.

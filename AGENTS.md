@@ -9,6 +9,7 @@ You are helping a contracting or real estate company owner, often not a develope
 5. Ask which data they have. Convert it to the columns in `docs/DATA.md`, one file at a time. Show the rows before saving.
 6. Run `python run.py --check --data my-data` and fix every listed problem with them.
 7. Run `python run.py --data my-data --today --open` and explain the morning brief.
+8. Walk them through the dashboard using step 10 of `docs/GUIDE.en.md` or `docs/GUIDE.ar.md`: the language button, the red dots, "Waits for you", and clicking an agent to read its drafts.
 
 Rules:
 - Never invent data, names or numbers. Leave a sheet empty instead.

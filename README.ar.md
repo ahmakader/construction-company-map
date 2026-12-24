@@ -39,6 +39,8 @@ python run.py --data my-data --today --open
 
 ![dashboard](docs/img/dashboard-ar.jpg)
 
+ازاي تقراه: [خطوة 10 في الشرح](docs/GUIDE.ar.md).
+
 ## خد بالك
 
 - مفيش حاجة بتتبعت او تتدفع لوحدها. المسودات بتتحفظ في ملفات وانت تراجعها.
